@@ -1,0 +1,790 @@
+{
+ "baseline": {
+  "qe_u4": -0.17238508951989004,
+  "qe_u8": -0.2719479420427677,
+  "ssr_y8": 0.005863000014802466
+ },
+ "n_boot_draws": 500,
+ "sign_restrictions_block": {
+  "accepted_point": 1000,
+  "accepted_boot": 497,
+  "results": {
+   "QE->UNRATE@4": {
+    "identified_set": {
+     "median": -0.021,
+     "ci68": [
+      -0.145,
+      0.0639
+     ],
+     "ci90": [
+      -0.1873,
+      0.0946
+     ],
+     "share_negative": 0.574
+    },
+    "sampling_and_identification": {
+     "median": -0.021,
+     "ci68": [
+      -0.1253,
+      0.0617
+     ],
+     "ci90": [
+      -0.1699,
+      0.1069
+     ],
+     "share_negative": 0.59
+    }
+   },
+   "QE->UNRATE@8": {
+    "identified_set": {
+     "median": -0.0366,
+     "ci68": [
+      -0.2426,
+      0.1042
+     ],
+     "ci90": [
+      -0.3149,
+      0.1546
+     ],
+     "share_negative": 0.571
+    },
+    "sampling_and_identification": {
+     "median": -0.0405,
+     "ci68": [
+      -0.1959,
+      0.1043
+     ],
+     "ci90": [
+      -0.303,
+      0.1751
+     ],
+     "share_negative": 0.594
+    }
+   },
+   "QE->LGDP@8": {
+    "identified_set": {
+     "median": -0.0057,
+     "ci68": [
+      -0.0071,
+      -0.0029
+     ],
+     "ci90": [
+      -0.0074,
+      0.0021
+     ],
+     "share_negative": 0.899
+    },
+    "sampling_and_identification": {
+     "median": -0.0044,
+     "ci68": [
+      -0.0064,
+      -0.0016
+     ],
+     "ci90": [
+      -0.0076,
+      0.0017
+     ],
+     "share_negative": 0.92
+    }
+   },
+   "MP->LGDP@8": {
+    "identified_set": {
+     "median": 0.0026,
+     "ci68": [
+      0.0012,
+      0.0042
+     ],
+     "ci90": [
+      0.0002,
+      0.0049
+     ],
+     "share_negative": 0.034
+    },
+    "sampling_and_identification": {
+     "median": 0.0016,
+     "ci68": [
+      -0.0009,
+      0.0037
+     ],
+     "ci90": [
+      -0.0023,
+      0.005
+     ],
+     "share_negative": 0.268
+    }
+   },
+   "MP->UNRATE@8": {
+    "identified_set": {
+     "median": 0.0864,
+     "ci68": [
+      -0.0724,
+      0.258
+     ],
+     "ci90": [
+      -0.1438,
+      0.3116
+     ],
+     "share_negative": 0.303
+    },
+    "sampling_and_identification": {
+     "median": 0.0866,
+     "ci68": [
+      -0.0736,
+      0.238
+     ],
+     "ci90": [
+      -0.1809,
+      0.3139
+     ],
+     "share_negative": 0.28
+    }
+   },
+   "MP->INF@8": {
+    "identified_set": {
+     "median": -0.1843,
+     "ci68": [
+      -0.203,
+      -0.1347
+     ],
+     "ci90": [
+      -0.2083,
+      -0.0967
+     ],
+     "share_negative": 1.0
+    },
+    "sampling_and_identification": {
+     "median": -0.1188,
+     "ci68": [
+      -0.2137,
+      -0.0387
+     ],
+     "ci90": [
+      -0.2798,
+      0.0066
+     ],
+     "share_negative": 0.938
+    }
+   }
+  }
+ },
+ "sign_restrictions": {
+  "restrictions": {
+   "MP": "SSR >= 0, LM2 <= 0, INF <= 0 at h = 0,1; output, unemployment, balance sheet unrestricted",
+   "QE": "LWALCL >= 0, SSR <= 0 at h = 0,1; output, unemployment, M2, inflation unrestricted"
+  },
+  "accepted_point": 1000,
+  "accepted_boot": 500,
+  "results": {
+   "QE->UNRATE@4": {
+    "identified_set": {
+     "median": -0.0484,
+     "ci68": [
+      -0.1849,
+      0.0862
+     ],
+     "ci90": [
+      -0.2461,
+      0.1596
+     ],
+     "share_negative": 0.655
+    },
+    "sampling_and_identification": {
+     "median": -0.0458,
+     "ci68": [
+      -0.1597,
+      0.08
+     ],
+     "ci90": [
+      -0.2338,
+      0.1378
+     ],
+     "share_negative": 0.638
+    }
+   },
+   "QE->UNRATE@8": {
+    "identified_set": {
+     "median": -0.1019,
+     "ci68": [
+      -0.2661,
+      0.0724
+     ],
+     "ci90": [
+      -0.3478,
+      0.1678
+     ],
+     "share_negative": 0.722
+    },
+    "sampling_and_identification": {
+     "median": -0.0866,
+     "ci68": [
+      -0.2342,
+      0.0679
+     ],
+     "ci90": [
+      -0.3208,
+      0.1564
+     ],
+     "share_negative": 0.694
+    }
+   },
+   "QE->LGDP@8": {
+    "identified_set": {
+     "median": -0.0046,
+     "ci68": [
+      -0.0082,
+      0.0002
+     ],
+     "ci90": [
+      -0.0098,
+      0.0035
+     ],
+     "share_negative": 0.829
+    },
+    "sampling_and_identification": {
+     "median": -0.0031,
+     "ci68": [
+      -0.0068,
+      0.0007
+     ],
+     "ci90": [
+      -0.0086,
+      0.0033
+     ],
+     "share_negative": 0.79
+    }
+   },
+   "QE->LWALCL@0": {
+    "identified_set": {
+     "median": 0.0189,
+     "ci68": [
+      0.0083,
+      0.033
+     ],
+     "ci90": [
+      0.004,
+      0.0396
+     ],
+     "share_negative": 0.0
+    },
+    "sampling_and_identification": {
+     "median": 0.0153,
+     "ci68": [
+      0.006,
+      0.028
+     ],
+     "ci90": [
+      0.0029,
+      0.0362
+     ],
+     "share_negative": 0.0
+    }
+   },
+   "QE->SSR@0": {
+    "identified_set": {
+     "median": -0.0996,
+     "ci68": [
+      -0.1841,
+      -0.0322
+     ],
+     "ci90": [
+      -0.2371,
+      -0.0107
+     ],
+     "share_negative": 1.0
+    },
+    "sampling_and_identification": {
+     "median": -0.0803,
+     "ci68": [
+      -0.1564,
+      -0.0298
+     ],
+     "ci90": [
+      -0.2047,
+      -0.0103
+     ],
+     "share_negative": 1.0
+    }
+   },
+   "MP->LGDP@8": {
+    "identified_set": {
+     "median": 0.0024,
+     "ci68": [
+      -0.001,
+      0.0059
+     ],
+     "ci90": [
+      -0.0029,
+      0.0078
+     ],
+     "share_negative": 0.253
+    },
+    "sampling_and_identification": {
+     "median": 0.0019,
+     "ci68": [
+      -0.0014,
+      0.0053
+     ],
+     "ci90": [
+      -0.0032,
+      0.0074
+     ],
+     "share_negative": 0.286
+    }
+   },
+   "MP->UNRATE@8": {
+    "identified_set": {
+     "median": 0.1565,
+     "ci68": [
+      -0.0244,
+      0.3171
+     ],
+     "ci90": [
+      -0.1249,
+      0.3861
+     ],
+     "share_negative": 0.2
+    },
+    "sampling_and_identification": {
+     "median": 0.1402,
+     "ci68": [
+      -0.0214,
+      0.2997
+     ],
+     "ci90": [
+      -0.1235,
+      0.3938
+     ],
+     "share_negative": 0.192
+    }
+   },
+   "MP->INF@8": {
+    "identified_set": {
+     "median": -0.2023,
+     "ci68": [
+      -0.2743,
+      -0.1315
+     ],
+     "ci90": [
+      -0.3127,
+      -0.0857
+     ],
+     "share_negative": 1.0
+    },
+    "sampling_and_identification": {
+     "median": -0.1611,
+     "ci68": [
+      -0.2591,
+      -0.0841
+     ],
+     "ci90": [
+      -0.3435,
+      -0.0365
+     ],
+     "share_negative": 0.992
+    }
+   },
+   "MP->SSR@0": {
+    "identified_set": {
+     "median": 0.1245,
+     "ci68": [
+      0.045,
+      0.2104
+     ],
+     "ci90": [
+      0.0192,
+      0.2564
+     ],
+     "share_negative": 0.0
+    },
+    "sampling_and_identification": {
+     "median": 0.1118,
+     "ci68": [
+      0.0402,
+      0.1944
+     ],
+     "ci90": [
+      0.0175,
+      0.2404
+     ],
+     "share_negative": 0.0
+    }
+   }
+  }
+ },
+ "local_projections": {
+  "note": "y(t+h) - y(t-1) on the Cholesky balance-sheet shock; controls: two lags of all six variables in levels and dummies for crisis quarters inside the projection window; Newey-West SEs with h+1 lags. LGDP in percent.",
+  "results": {
+   "UNRATE": [
+    {
+     "h": 0,
+     "beta": -0.0022,
+     "se": 0.0157,
+     "ci90": [
+      -0.0281,
+      0.0237
+     ],
+     "n": 89
+    },
+    {
+     "h": 1,
+     "beta": -0.0375,
+     "se": 0.032,
+     "ci90": [
+      -0.0902,
+      0.0152
+     ],
+     "n": 88
+    },
+    {
+     "h": 2,
+     "beta": -0.0204,
+     "se": 0.0563,
+     "ci90": [
+      -0.113,
+      0.0722
+     ],
+     "n": 87
+    },
+    {
+     "h": 3,
+     "beta": 0.011,
+     "se": 0.058,
+     "ci90": [
+      -0.0844,
+      0.1065
+     ],
+     "n": 86
+    },
+    {
+     "h": 4,
+     "beta": -0.0124,
+     "se": 0.0604,
+     "ci90": [
+      -0.1118,
+      0.0871
+     ],
+     "n": 85
+    },
+    {
+     "h": 5,
+     "beta": -0.0685,
+     "se": 0.0764,
+     "ci90": [
+      -0.1942,
+      0.0572
+     ],
+     "n": 84
+    },
+    {
+     "h": 6,
+     "beta": -0.055,
+     "se": 0.0991,
+     "ci90": [
+      -0.218,
+      0.1081
+     ],
+     "n": 83
+    },
+    {
+     "h": 7,
+     "beta": -0.0592,
+     "se": 0.1011,
+     "ci90": [
+      -0.2254,
+      0.1071
+     ],
+     "n": 82
+    },
+    {
+     "h": 8,
+     "beta": 0.0296,
+     "se": 0.0871,
+     "ci90": [
+      -0.1136,
+      0.1728
+     ],
+     "n": 81
+    },
+    {
+     "h": 9,
+     "beta": 0.0826,
+     "se": 0.0872,
+     "ci90": [
+      -0.0608,
+      0.2261
+     ],
+     "n": 80
+    },
+    {
+     "h": 10,
+     "beta": 0.0639,
+     "se": 0.0931,
+     "ci90": [
+      -0.0893,
+      0.2171
+     ],
+     "n": 79
+    },
+    {
+     "h": 11,
+     "beta": 0.0821,
+     "se": 0.085,
+     "ci90": [
+      -0.0576,
+      0.2219
+     ],
+     "n": 78
+    },
+    {
+     "h": 12,
+     "beta": 0.0975,
+     "se": 0.0666,
+     "ci90": [
+      -0.012,
+      0.207
+     ],
+     "n": 77
+    }
+   ],
+   "LGDP": [
+    {
+     "h": 0,
+     "beta": 0.0137,
+     "se": 0.0362,
+     "ci90": [
+      -0.0458,
+      0.0732
+     ],
+     "n": 89
+    },
+    {
+     "h": 1,
+     "beta": 0.0104,
+     "se": 0.0586,
+     "ci90": [
+      -0.0861,
+      0.1068
+     ],
+     "n": 88
+    },
+    {
+     "h": 2,
+     "beta": 0.0341,
+     "se": 0.0936,
+     "ci90": [
+      -0.1199,
+      0.1881
+     ],
+     "n": 87
+    },
+    {
+     "h": 3,
+     "beta": 0.0303,
+     "se": 0.0909,
+     "ci90": [
+      -0.1192,
+      0.1798
+     ],
+     "n": 86
+    },
+    {
+     "h": 4,
+     "beta": 0.0425,
+     "se": 0.0655,
+     "ci90": [
+      -0.0653,
+      0.1503
+     ],
+     "n": 85
+    },
+    {
+     "h": 5,
+     "beta": 0.034,
+     "se": 0.1065,
+     "ci90": [
+      -0.1412,
+      0.2091
+     ],
+     "n": 84
+    },
+    {
+     "h": 6,
+     "beta": 0.0001,
+     "se": 0.1053,
+     "ci90": [
+      -0.1732,
+      0.1734
+     ],
+     "n": 83
+    },
+    {
+     "h": 7,
+     "beta": -0.0888,
+     "se": 0.1131,
+     "ci90": [
+      -0.275,
+      0.0973
+     ],
+     "n": 82
+    },
+    {
+     "h": 8,
+     "beta": -0.103,
+     "se": 0.0965,
+     "ci90": [
+      -0.2618,
+      0.0558
+     ],
+     "n": 81
+    },
+    {
+     "h": 9,
+     "beta": -0.2286,
+     "se": 0.0967,
+     "ci90": [
+      -0.3876,
+      -0.0696
+     ],
+     "n": 80
+    },
+    {
+     "h": 10,
+     "beta": -0.2645,
+     "se": 0.0678,
+     "ci90": [
+      -0.3759,
+      -0.153
+     ],
+     "n": 79
+    },
+    {
+     "h": 11,
+     "beta": -0.1651,
+     "se": 0.0739,
+     "ci90": [
+      -0.2867,
+      -0.0436
+     ],
+     "n": 78
+    },
+    {
+     "h": 12,
+     "beta": -0.1285,
+     "se": 0.0601,
+     "ci90": [
+      -0.2274,
+      -0.0296
+     ],
+     "n": 77
+    }
+   ]
+  }
+ },
+ "subsample_2003_2019": {
+  "n": 68,
+  "trace": [
+   [
+    134.55,
+    95.75
+   ],
+   [
+    73.43,
+    69.82
+   ],
+   [
+    44.99,
+    47.85
+   ],
+   [
+    26.67,
+    29.8
+   ],
+   [
+    12.72,
+    15.49
+   ],
+   [
+    0.11,
+    3.84
+   ]
+  ],
+  "qe_u4": -0.1956,
+  "qe_u8": -0.283,
+  "qe_u8_ci90": [
+   -0.3589,
+   -0.065
+  ],
+  "qe_u4_ci90": [
+   -0.2258,
+   -0.0814
+  ],
+  "ssr_y8": 0.002
+ },
+ "weak_exogeneity": {
+  "LGDP": {
+   "LR": 4.21,
+   "p": 0.04
+  },
+  "INF": {
+   "LR": 2.75,
+   "p": 0.097
+  },
+  "UNRATE": {
+   "LR": 27.15,
+   "p": 0.0
+  },
+  "LM2": {
+   "LR": 2.69,
+   "p": 0.101
+  },
+  "LWALCL": {
+   "LR": 5.69,
+   "p": 0.017
+  },
+  "SSR": {
+   "LR": 3.23,
+   "p": 0.072
+  }
+ },
+ "reinsel_ahn": {
+  "factor": 0.7978,
+  "rows": [
+   {
+    "r": 0,
+    "trace": 135.08,
+    "corrected": 107.76,
+    "cv5": 95.75
+   },
+   {
+    "r": 1,
+    "trace": 73.43,
+    "corrected": 58.58,
+    "cv5": 69.82
+   },
+   {
+    "r": 2,
+    "trace": 41.53,
+    "corrected": 33.13,
+    "cv5": 47.85
+   },
+   {
+    "r": 3,
+    "trace": 18.93,
+    "corrected": 15.1,
+    "cv5": 29.8
+   },
+   {
+    "r": 4,
+    "trace": 3.73,
+    "corrected": 2.97,
+    "cv5": 15.49
+   },
+   {
+    "r": 5,
+    "trace": 0.0,
+    "corrected": 0.0,
+    "cv5": 3.84
+   }
+  ]
+ }
+}
