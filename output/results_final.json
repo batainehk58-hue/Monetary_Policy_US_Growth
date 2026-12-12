@@ -678,98 +678,98 @@
  },
  "boot_iid": {
   "LWALCL->UNRATE@4": {
-   "point": -0.0912,
+   "point": -0.091213,
    "ci90": [
-    -0.1464,
-    -0.0087
+    -0.146426,
+    -0.008695
    ],
    "ci95": [
-    -0.1612,
-    0.0051
+    -0.161176,
+    0.005058
    ],
    "reps": 1000
   },
   "LWALCL->UNRATE@8": {
-   "point": -0.1361,
+   "point": -0.136094,
    "ci90": [
-    -0.223,
-    -0.008
+    -0.222998,
+    -0.008001
    ],
    "ci95": [
-    -0.2394,
-    0.011
+    -0.239393,
+    0.010953
    ],
    "reps": 1000
   },
   "LM2->UNRATE@4": {
-   "point": -0.0919,
+   "point": -0.09194,
    "ci90": [
-    -0.1388,
-    -0.0133
+    -0.138821,
+    -0.013296
    ],
    "ci95": [
-    -0.1492,
+    -0.149176,
     0.0006
    ],
    "reps": 1000
   },
   "LM2->UNRATE@8": {
-   "point": -0.1249,
+   "point": -0.124944,
    "ci90": [
-    -0.2011,
-    -0.0064
+    -0.201086,
+    -0.006435
    ],
    "ci95": [
-    -0.22,
-    0.0095
+    -0.220015,
+    0.009533
    ],
    "reps": 1000
   },
   "LWALCL->LGDP@8": {
-   "point": -0.0001,
+   "point": -0.000116,
    "ci90": [
-    -0.0023,
-    0.0021
+    -0.002314,
+    0.002094
    ],
    "ci95": [
-    -0.0028,
-    0.0026
+    -0.002829,
+    0.002585
    ],
    "reps": 1000
   },
   "LM2->LGDP@8": {
-   "point": 0.0005,
+   "point": 0.000516,
    "ci90": [
-    -0.0012,
-    0.0024
+    -0.001163,
+    0.002415
    ],
    "ci95": [
-    -0.0015,
-    0.0029
+    -0.001526,
+    0.002941
    ],
    "reps": 1000
   },
   "SSR->LGDP@8": {
-   "point": 0.0047,
+   "point": 0.004686,
    "ci90": [
-    0.0011,
+    0.001056,
     0.0063
    ],
    "ci95": [
-    0.0006,
-    0.0069
+    0.000593,
+    0.006934
    ],
    "reps": 1000
   },
   "SSR->UNRATE@8": {
-   "point": 0.008,
+   "point": 0.008037,
    "ci90": [
-    -0.1152,
-    0.1363
+    -0.115216,
+    0.136322
    ],
    "ci95": [
-    -0.1371,
-    0.1633
+    -0.13713,
+    0.163264
    ],
    "reps": 1000
   },
@@ -778,98 +778,98 @@
  },
  "boot_wild": {
   "LWALCL->UNRATE@4": {
-   "point": -0.0912,
+   "point": -0.091213,
    "ci90": [
-    -0.1499,
-    0.0074
+    -0.149902,
+    0.007381
    ],
    "ci95": [
-    -0.1624,
-    0.0231
+    -0.162384,
+    0.023132
    ],
    "reps": 1000
   },
   "LWALCL->UNRATE@8": {
-   "point": -0.1361,
+   "point": -0.136094,
    "ci90": [
-    -0.2237,
-    0.0062
+    -0.223668,
+    0.006197
    ],
    "ci95": [
-    -0.2478,
-    0.0279
+    -0.247829,
+    0.027949
    ],
    "reps": 1000
   },
   "LM2->UNRATE@4": {
-   "point": -0.0919,
+   "point": -0.09194,
    "ci90": [
-    -0.1387,
-    -0.0172
+    -0.138686,
+    -0.017186
    ],
    "ci95": [
-    -0.1496,
-    -0.0079
+    -0.149573,
+    -0.007876
    ],
    "reps": 1000
   },
   "LM2->UNRATE@8": {
-   "point": -0.1249,
+   "point": -0.124944,
    "ci90": [
-    -0.2015,
-    -0.0126
+    -0.201473,
+    -0.012612
    ],
    "ci95": [
-    -0.225,
-    -0.0029
+    -0.225027,
+    -0.002947
    ],
    "reps": 1000
   },
   "LWALCL->LGDP@8": {
-   "point": -0.0001,
+   "point": -0.000116,
    "ci90": [
-    -0.0025,
-    0.0023
+    -0.002521,
+    0.002333
    ],
    "ci95": [
-    -0.0031,
-    0.0028
+    -0.003052,
+    0.002794
    ],
    "reps": 1000
   },
   "LM2->LGDP@8": {
-   "point": 0.0005,
+   "point": 0.000516,
    "ci90": [
-    -0.0014,
-    0.0025
+    -0.001392,
+    0.002494
    ],
    "ci95": [
-    -0.0017,
-    0.0029
+    -0.001736,
+    0.00291
    ],
    "reps": 1000
   },
   "SSR->LGDP@8": {
-   "point": 0.0047,
+   "point": 0.004686,
    "ci90": [
-    0.001,
-    0.0067
+    0.000966,
+    0.006744
    ],
    "ci95": [
-    0.0004,
-    0.0073
+    0.00042,
+    0.007315
    ],
    "reps": 1000
   },
   "SSR->UNRATE@8": {
-   "point": 0.008,
+   "point": 0.008037,
    "ci90": [
-    -0.1277,
-    0.1595
+    -0.127688,
+    0.159519
    ],
    "ci95": [
-    -0.1544,
-    0.1849
+    -0.154446,
+    0.184878
    ],
    "reps": 1000
   },
@@ -920,196 +920,196 @@
    "pass": true
   },
   {
-   "label": "Table II mean, Real GDP",
+   "label": "Table 2 mean, Real GDP",
    "got": 18795.14845652174,
    "expected": 18795,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II sd,   Real GDP",
+   "label": "Table 2 sd,   Real GDP",
    "got": 2602.861198349069,
    "expected": 2603,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II min,  Real GDP",
+   "label": "Table 2 min,  Real GDP",
    "got": 14614.141,
    "expected": 14614,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II max,  Real GDP",
+   "label": "Table 2 max,  Real GDP",
    "got": 24055.749,
    "expected": 24056,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II mean, Core PCE inflation",
+   "label": "Table 2 mean, Core PCE inflation",
    "got": 2.1630434782608696,
    "expected": 2.16,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II sd,   Core PCE inflation",
+   "label": "Table 2 sd,   Core PCE inflation",
    "got": 1.2190536224270874,
    "expected": 1.22,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II min,  Core PCE inflation",
+   "label": "Table 2 min,  Core PCE inflation",
    "got": -0.8,
    "expected": -0.8,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II max,  Core PCE inflation",
+   "label": "Table 2 max,  Core PCE inflation",
    "got": 6.1,
    "expected": 6.1,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II mean, Unemployment",
+   "label": "Table 2 mean, Unemployment",
    "got": 5.746195652173915,
    "expected": 5.75,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II sd,   Unemployment",
+   "label": "Table 2 sd,   Unemployment",
    "got": 2.015733449290592,
    "expected": 2.02,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II min,  Unemployment",
+   "label": "Table 2 min,  Unemployment",
    "got": 3.533333333333333,
    "expected": 3.53,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II max,  Unemployment",
+   "label": "Table 2 max,  Unemployment",
    "got": 13.0,
    "expected": 13.0,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II mean, M2",
+   "label": "Table 2 mean, M2",
    "got": 12643.605434782608,
    "expected": 12644,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II sd,   M2",
+   "label": "Table 2 sd,   M2",
    "got": 5426.018603353512,
    "expected": 5426,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II min,  M2",
+   "label": "Table 2 min,  M2",
    "got": 5842.900000000001,
    "expected": 5843,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II max,  M2",
+   "label": "Table 2 max,  M2",
    "got": 22291.933333333334,
    "expected": 22292,
    "tol": 1.0,
    "pass": true
   },
   {
-   "label": "Table II mean, Fed assets (tn)",
+   "label": "Table 2 mean, Fed assets (tn)",
    "got": 3.9183494659878164,
    "expected": 3.92,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II sd,   Fed assets (tn)",
+   "label": "Table 2 sd,   Fed assets (tn)",
    "got": 2.589631316303232,
    "expected": 2.59,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II min,  Fed assets (tn)",
+   "label": "Table 2 min,  Fed assets (tn)",
    "got": 0.7233462307692308,
    "expected": 0.72,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II max,  Fed assets (tn)",
+   "label": "Table 2 max,  Fed assets (tn)",
    "got": 8.93491623076923,
    "expected": 8.93,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II mean, SSR",
+   "label": "Table 2 mean, SSR",
    "got": 1.2782490846128627,
    "expected": 1.28,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II sd,   SSR",
+   "label": "Table 2 sd,   SSR",
    "got": 2.4143590905924572,
    "expected": 2.41,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II min,  SSR",
+   "label": "Table 2 min,  SSR",
    "got": -2.922003348979574,
    "expected": -2.92,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II max,  SSR",
+   "label": "Table 2 max,  SSR",
    "got": 5.33,
    "expected": 5.33,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II mean, FFR",
+   "label": "Table 2 mean, FFR",
    "got": 1.7570652173913044,
    "expected": 1.76,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II sd,   FFR",
+   "label": "Table 2 sd,   FFR",
    "got": 1.8963956456995996,
    "expected": 1.9,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II min,  FFR",
+   "label": "Table 2 min,  FFR",
    "got": 0.06,
    "expected": 0.06,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table II max,  FFR",
+   "label": "Table 2 max,  FFR",
    "got": 5.33,
    "expected": 5.33,
    "tol": 0.006,
@@ -1193,56 +1193,56 @@
    "pass": true
   },
   {
-   "label": "Table III dUNRATE 2008-10",
+   "label": "Table 3 dUNRATE 2008-10",
    "got": 0.8666666666666671,
    "expected": 0.87,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dLWALCL 2008-10",
+   "label": "Table 3 dLWALCL 2008-10",
    "got": 0.7690409921765387,
    "expected": 0.77,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dUNRATE 2009-01",
+   "label": "Table 3 dUNRATE 2009-01",
    "got": 1.4000000000000004,
    "expected": 1.4,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dLWALCL 2009-01",
+   "label": "Table 3 dLWALCL 2009-01",
    "got": -0.028546599572115028,
    "expected": -0.03,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dUNRATE 2020-04",
+   "label": "Table 3 dUNRATE 2020-04",
    "got": 9.166666666666666,
    "expected": 9.17,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dLWALCL 2020-04",
+   "label": "Table 3 dLWALCL 2020-04",
    "got": 0.450487037569431,
    "expected": 0.45,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dUNRATE 2020-07",
+   "label": "Table 3 dUNRATE 2020-07",
    "got": -4.200000000000001,
    "expected": -4.2,
    "tol": 0.006,
    "pass": true
   },
   {
-   "label": "Table III dLWALCL 2020-07",
+   "label": "Table 3 dLWALCL 2020-07",
    "got": 0.035342014336182004,
    "expected": 0.04,
    "tol": 0.006,
@@ -1781,17 +1781,59 @@
    "pass": true
   },
   {
-   "label": "Granger SSR->LGDP p (Table IX, statsmodels)",
-   "got": 0.3839,
-   "expected": 0.384,
-   "tol": 0.05,
+   "label": "Granger SSR->LGDP p (Table 9, exact F)",
+   "got": 0.4913,
+   "expected": 0.491,
+   "tol": 0.0005,
    "pass": true
   },
   {
-   "label": "Granger SSR->LGDP p (independent Wald)",
+   "label": "Granger SSR->LGDP p (Wald chi2)",
    "got": 0.4118,
-   "expected": 0.4118,
+   "expected": 0.412,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "label": "Granger SSR->LGDP p (lag-augmented levels test)",
+   "got": 0.3839,
+   "expected": 0.384,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "label": "Granger LWALCL->LGDP p (exact F)",
+   "got": 0.8575,
+   "expected": 0.86,
    "tol": 0.005,
+   "pass": true
+  },
+  {
+   "label": "Granger LM2->LGDP p (exact F)",
+   "got": 0.7653,
+   "expected": 0.77,
+   "tol": 0.005,
+   "pass": true
+  },
+  {
+   "label": "Granger SSR->UNRATE p (exact F)",
+   "got": 0.0063,
+   "expected": 0.006,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "label": "Granger LWALCL->UNRATE p (exact F)",
+   "got": 0.0131,
+   "expected": 0.013,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "label": "Granger LM2->UNRATE p (exact F)",
+   "got": 0.0007,
+   "expected": 0.001,
+   "tol": 0.0005,
    "pass": true
   },
   {
@@ -1935,17 +1977,24 @@
    "pass": true
   },
   {
-   "label": "Granger FFR->LGDP p (Table IX, statsmodels)",
-   "got": 0.0029,
-   "expected": 0.003,
-   "tol": 0.005,
+   "label": "Granger FFR->LGDP p (Table 9, exact F)",
+   "got": 0.0105,
+   "expected": 0.011,
+   "tol": 0.0005,
    "pass": true
   },
   {
-   "label": "Granger FFR->LGDP p (independent Wald)",
+   "label": "Granger FFR->LGDP p (Wald chi2)",
    "got": 0.0025,
-   "expected": 0.0025,
-   "tol": 0.002,
+   "expected": 0.002,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "label": "Granger FFR->LGDP p (lag-augmented levels test)",
+   "got": 0.0029,
+   "expected": 0.003,
+   "tol": 0.0005,
    "pass": true
   },
   {
@@ -1998,70 +2047,70 @@
    "pass": true
   },
   {
-   "label": "Table X row 1, QE",
+   "label": "Table 10 row 1, QE",
    "got": -0.13609434431918083,
    "expected": -0.136,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 1, M2",
+   "label": "Table 10 row 1, M2",
    "got": -0.12494395859708941,
    "expected": -0.125,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 2, QE",
+   "label": "Table 10 row 2, QE",
    "got": -0.12606586145499632,
    "expected": -0.126,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 2, M2",
+   "label": "Table 10 row 2, M2",
    "got": -0.13505577337451447,
    "expected": -0.135,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 3, QE",
+   "label": "Table 10 row 3, QE",
    "got": -0.1277115141431066,
    "expected": -0.128,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 3, M2",
+   "label": "Table 10 row 3, M2",
    "got": -0.13225260677249542,
    "expected": -0.132,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 4, QE",
+   "label": "Table 10 row 4, QE",
    "got": -0.13609434431923217,
    "expected": -0.136,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 4, M2",
+   "label": "Table 10 row 4, M2",
    "got": -0.12494395859834388,
    "expected": -0.125,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 5, QE",
+   "label": "Table 10 row 5, QE",
    "got": -0.15514978669975762,
    "expected": -0.155,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table X row 5, M2",
+   "label": "Table 10 row 5, M2",
    "got": -0.15490188700505506,
    "expected": -0.155,
    "tol": 0.002,
@@ -2208,91 +2257,91 @@
    "pass": true
   },
   {
-   "label": "Table VII: QE->U h4 point",
-   "got": -0.0912,
+   "label": "Table 7: QE->U h4 point",
+   "got": -0.091213,
    "expected": -0.091,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table VII: QE->U h8 point",
-   "got": -0.1361,
+   "label": "Table 7: QE->U h8 point",
+   "got": -0.136094,
    "expected": -0.136,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table VII: M2->U h8 point",
-   "got": -0.1249,
+   "label": "Table 7: M2->U h8 point",
+   "got": -0.124944,
    "expected": -0.125,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table VII: QE->U h8 90% upper < 0",
-   "got": -0.008,
+   "label": "Table 7: QE->U h8 90% upper < 0",
+   "got": -0.008001,
    "expected": -0.01,
    "tol": 0.01,
    "pass": true
   },
   {
-   "label": "Table VII: QE->U h8 95% upper > 0",
-   "got": 0.011,
+   "label": "Table 7: QE->U h8 95% upper > 0",
+   "got": 0.010953,
    "expected": 0.007,
    "tol": 0.01,
    "pass": true
   },
   {
-   "label": "Section 4.3: M2 band excludes zero through h=20",
+   "label": "Section 5.3: M2 band excludes zero through h=20",
    "got": 20.0,
    "expected": 20,
    "tol": 0,
    "pass": true
   },
   {
-   "label": "Table VII: SSR->GDP h8 point",
-   "got": 0.0047,
+   "label": "Table 7: SSR->GDP h8 point",
+   "got": 0.004686,
    "expected": 0.0047,
    "tol": 0.0005,
    "pass": true
   },
   {
-   "label": "Section 4.3: SSR->GDP h8 95% lower > 0",
-   "got": 0.0006,
+   "label": "Section 5.3: SSR->GDP h8 95% lower > 0",
+   "got": 0.000593,
    "expected": 0.001,
    "tol": 0.001,
    "pass": true
   },
   {
-   "label": "Section 4.3: SSR->GDP h8 95% upper",
-   "got": 0.0069,
+   "label": "Section 5.3: SSR->GDP h8 95% upper",
+   "got": 0.006934,
    "expected": 0.007,
    "tol": 0.001,
    "pass": true
   },
   {
-   "label": "Table VII: SSR->U h8 point",
-   "got": 0.008,
+   "label": "Table 7: SSR->U h8 point",
+   "got": 0.008037,
    "expected": 0.008,
    "tol": 0.002,
    "pass": true
   },
   {
-   "label": "Table VII: QE->GDP h8 point",
-   "got": -0.0001,
+   "label": "Table 7: QE->GDP h8 point",
+   "got": -0.000116,
    "expected": -0.0001,
    "tol": 0.0005,
    "pass": true
   },
   {
-   "label": "Table VII: M2->GDP h8 point",
-   "got": 0.0005,
+   "label": "Table 7: M2->GDP h8 point",
+   "got": 0.000516,
    "expected": 0.0005,
    "tol": 0.0005,
    "pass": true
   },
   {
-   "label": "Section 4.3: QE band excludes zero through h>=14",
+   "label": "Section 5.3: QE band excludes zero through h>=14",
    "got": 1.0,
    "expected": 1.0,
    "tol": 0,
@@ -2300,16 +2349,401 @@
   },
   {
    "label": "wild: QE->U h8 90% band",
-   "got": 0.0062,
+   "got": 0.006197,
    "expected": 0.01,
    "tol": 0.01,
    "pass": true
   },
   {
    "label": "wild: M2->U h8 90% upper < 0",
-   "got": -0.0126,
+   "got": -0.012612,
    "expected": -0.013,
    "tol": 0.01,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@4 point",
+   "got": -0.091213,
+   "expected": -0.091,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@4 90% bound 0",
+   "got": -0.146426,
+   "expected": -0.146,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@4 95% bound 0",
+   "got": -0.161176,
+   "expected": -0.161,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@4 90% bound 1",
+   "got": -0.008695,
+   "expected": -0.009,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@4 95% bound 1",
+   "got": 0.005058,
+   "expected": 0.005,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@8 point",
+   "got": -0.136094,
+   "expected": -0.136,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@8 90% bound 0",
+   "got": -0.222998,
+   "expected": -0.223,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@8 95% bound 0",
+   "got": -0.239393,
+   "expected": -0.239,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@8 90% bound 1",
+   "got": -0.008001,
+   "expected": -0.008,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->UNRATE@8 95% bound 1",
+   "got": 0.010953,
+   "expected": 0.011,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@4 point",
+   "got": -0.09194,
+   "expected": -0.092,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@4 90% bound 0",
+   "got": -0.138821,
+   "expected": -0.139,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@4 95% bound 0",
+   "got": -0.149176,
+   "expected": -0.149,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@4 90% bound 1",
+   "got": -0.013296,
+   "expected": -0.013,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@4 95% bound 1",
+   "got": 0.0006,
+   "expected": 0.001,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@8 point",
+   "got": -0.124944,
+   "expected": -0.125,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@8 90% bound 0",
+   "got": -0.201086,
+   "expected": -0.201,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@8 95% bound 0",
+   "got": -0.220015,
+   "expected": -0.22,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@8 90% bound 1",
+   "got": -0.006435,
+   "expected": -0.006,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->UNRATE@8 95% bound 1",
+   "got": 0.009533,
+   "expected": 0.01,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->LGDP@8 point",
+   "got": -0.000116,
+   "expected": -0.0,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->LGDP@8 90% bound 0",
+   "got": -0.002314,
+   "expected": -0.002,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->LGDP@8 95% bound 0",
+   "got": -0.002829,
+   "expected": -0.003,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->LGDP@8 90% bound 1",
+   "got": 0.002094,
+   "expected": 0.002,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LWALCL->LGDP@8 95% bound 1",
+   "got": 0.002585,
+   "expected": 0.003,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->LGDP@8 point",
+   "got": 0.000516,
+   "expected": 0.001,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->LGDP@8 90% bound 0",
+   "got": -0.001163,
+   "expected": -0.001,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->LGDP@8 95% bound 0",
+   "got": -0.001526,
+   "expected": -0.002,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->LGDP@8 90% bound 1",
+   "got": 0.002415,
+   "expected": 0.002,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: LM2->LGDP@8 95% bound 1",
+   "got": 0.002941,
+   "expected": 0.003,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->LGDP@8 point",
+   "got": 0.004686,
+   "expected": 0.005,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->LGDP@8 90% bound 0",
+   "got": 0.001056,
+   "expected": 0.001,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->LGDP@8 95% bound 0",
+   "got": 0.000593,
+   "expected": 0.001,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->LGDP@8 90% bound 1",
+   "got": 0.0063,
+   "expected": 0.006,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->LGDP@8 95% bound 1",
+   "got": 0.006934,
+   "expected": 0.007,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->UNRATE@8 point",
+   "got": 0.008037,
+   "expected": 0.008,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->UNRATE@8 90% bound 0",
+   "got": -0.115216,
+   "expected": -0.115,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->UNRATE@8 95% bound 0",
+   "got": -0.13713,
+   "expected": -0.137,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->UNRATE@8 90% bound 1",
+   "got": 0.136322,
+   "expected": 0.136,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Table 7 exact: SSR->UNRATE@8 95% bound 1",
+   "got": 0.163264,
+   "expected": 0.163,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: iid QE->U h8 90% lower (2 dp)",
+   "got": -0.222998,
+   "expected": -0.22,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: iid M2->U h8 90% lower (2 dp)",
+   "got": -0.201086,
+   "expected": -0.2,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: iid QE->U h8 95% (2 dp)",
+   "got": -0.239393,
+   "expected": -0.24,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: iid M2->U h8 95% (2 dp)",
+   "got": -0.220015,
+   "expected": -0.22,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: SSR->GDP h8 95% lower (pct)",
+   "got": 0.0593,
+   "expected": 0.06,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: SSR->GDP h8 95% upper (pct)",
+   "got": 0.6934,
+   "expected": 0.69,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: wild QE->U h8 90% lower",
+   "got": -0.223668,
+   "expected": -0.224,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: wild QE->U h8 90% upper",
+   "got": 0.006197,
+   "expected": 0.006,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: wild M2->U h8 90% lower",
+   "got": -0.201473,
+   "expected": -0.201,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: wild M2->U h8 90% upper",
+   "got": -0.012612,
+   "expected": -0.013,
+   "tol": 0.000500000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: QE band excludes zero from h=1 through h=15",
+   "got": 15.0,
+   "expected": 15,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: balance-sheet shock (%)",
+   "got": 1.8654726892936433,
+   "expected": 1.87,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: M2 shock (%)",
+   "got": 0.47975880437372415,
+   "expected": 0.48,
+   "tol": 0.0050000000010000005,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: shadow-rate shock (bp)",
+   "got": 32.696206225535306,
+   "expected": 33.0,
+   "tol": 0.500000000001,
+   "pass": true
+  },
+  {
+   "label": "Sec 5.3: balance-sheet shock at the sample mean (bn $)",
+   "got": 73.09573915908604,
+   "expected": 73.0,
+   "tol": 0.500000000001,
    "pass": true
   }
  ]
