@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy import stats
 from statsmodels.tsa.stattools import adfuller, kpss
-from statsmodels.tsa.api import VAR
+from statsmodels.tsa.vector_ar.var_model import VAR
 from statsmodels.tsa.vector_ar.vecm import VECM, coint_johansen
 from statsmodels.stats.diagnostic import acorr_ljungbox
 
@@ -38,6 +38,7 @@ elif LOCAL_DATA_PATH:
     print("!" * 74)
 else:
     U = os.path.dirname(os.path.abspath(__file__))
+U = os.path.abspath(U)  # a relative path would break after os.chdir(U) below
 if not U.endswith(("/", "\\")):
     U += os.sep
 # Write all output (data_final.csv, results_final.json, the .npy arrays and the
@@ -172,10 +173,10 @@ for _lab, _ser, _m, _sd, _lo, _hi in [
         ("SSR", df.SSR, 1.28, 2.41, -2.92, 5.33),
         ("FFR", df.FFR, 1.76, 1.90, 0.06, 5.33)]:
     _tol = 1.0 if abs(_m) > 100 else 0.006   # paper rounds to 2 dp
-    check(f"Table II mean, {_lab}", _ser.mean(), _m, _tol)
-    check(f"Table II sd,   {_lab}", _ser.std(), _sd, _tol)
-    check(f"Table II min,  {_lab}", _ser.min(), _lo, _tol)
-    check(f"Table II max,  {_lab}", _ser.max(), _hi, _tol)
+    check(f"Table 2 mean, {_lab}", _ser.mean(), _m, _tol)
+    check(f"Table 2 sd,   {_lab}", _ser.std(), _sd, _tol)
+    check(f"Table 2 min,  {_lab}", _ser.min(), _lo, _tol)
+    check(f"Table 2 max,  {_lab}", _ser.max(), _hi, _tol)
 check("SSR trough in 2014Q2", float(df.SSR.idxmin() == pd.Timestamp("2014-04-01")), 1.0, 0)
 check("SSR sd", df.SSR.std(), 2.41, 0.005)
 check("FFR sd", df.FFR.std(), 1.90, 0.005)
@@ -204,8 +205,8 @@ check("corr(LM2,LWALCL) diffs", d1.LM2.corr(d1.LWALCL), 0.54, 0.005)
 # NEW in v5: the individual cells of Table III were printed but never checked.
 for _q, _du, _dw in [("2008-10-01", 0.87, 0.77), ("2009-01-01", 1.40, -0.03),
                      ("2020-04-01", 9.17, 0.45), ("2020-07-01", -4.20, 0.04)]:
-    check(f"Table III dUNRATE {_q[:7]}", d1.UNRATE[pd.Timestamp(_q)], _du, 0.006)
-    check(f"Table III dLWALCL {_q[:7]}", d1.LWALCL[pd.Timestamp(_q)], _dw, 0.006)
+    check(f"Table 3 dUNRATE {_q[:7]}", d1.UNRATE[pd.Timestamp(_q)], _du, 0.006)
+    check(f"Table 3 dLWALCL {_q[:7]}", d1.LWALCL[pd.Timestamp(_q)], _dw, 0.006)
 # NEW in v5: Section 3.2 asserts the 2020 observations are "more than three
 # times the next largest".  Verified rather than asserted.
 _g = (d1.LGDP.abs() * 100).sort_values(ascending=False)
@@ -462,7 +463,10 @@ def estimate(pol, tag):
     roots = companion_roots(res, len(names))
     print(" companion roots (largest 8):", np.round(roots[:8], 4))
 
-    # Granger causality (short-run block only; ECM channel unrestricted)
+    # Granger causality.  gc[...] = (statsmodels statistic, statsmodels p,
+    # short-run Wald chi2 p, short-run exact-F p).  The paper uses the
+    # short-run test (Gamma block only; error-correction term unrestricted);
+    # statsmodels' test is the lag-augmented levels test, kept for comparison.
     gc = {}
     for c in ["LGDP", "UNRATE"]:
         for x in [pol, "LWALCL", "LM2"]:
@@ -555,21 +559,26 @@ check("FEVD(8) UNRATE <- UNRATE", M["fevd_unrate"]["UNRATE"], 55.6, 0.06)
 # Section 5.1: the two quantity instruments jointly explain 18.8%
 check("FEVD(8) UNRATE <- LM2+LWALCL",
       M["fevd_unrate"]["LM2"] + M["fevd_unrate"]["LWALCL"], 18.8, 0.12)
-# Table IX, Granger row.
-# NOTE (v5).  The value 0.384 quoted in Table IX comes from statsmodels'
-# VECMResults.test_granger_causality, whose covariance accounts for the
-# estimation of beta.  It is therefore SOFTWARE- AND VERSION-SPECIFIC: the
-# third digit should not be treated as a property of the data.  The tolerance
-# is widened accordingly, and the self-contained Wald test below -- which
-# conditions on beta and touches no statsmodels internals -- is checked
-# instead as the implementation-independent statistic.  All three variants
-# (statsmodels 0.384, Wald 0.412, exact F 0.491) agree that the null is not
-# rejected at any conventional level, which is the only use the paper makes
-# of the number.  Recommend adding a footnote to Table IX saying so.
-check("Granger SSR->LGDP p (Table IX, statsmodels)", M["gc"]["SSR->LGDP"][1], 0.384, 0.05)
-check("Granger SSR->LGDP p (independent Wald)", M["gc"]["SSR->LGDP"][2], 0.4118, 0.005)
+# Table 9, Granger row, and Sections 5.4 and 6.1.
+# The paper reports the short-run test of granger_wald(): the Gamma
+# coefficients of `causing` in the `caused` equation are restricted to zero,
+# conditional on the estimated beta, and the error-correction term is left
+# unrestricted.  Table 9 quotes its exact-F p-value (gc[...][3]); the note to
+# Table 9 also quotes the asymptotic chi-square p-value (gc[...][2]).
+# statsmodels' VECMResults.test_granger_causality (gc[...][1]) is a different
+# test: it refits an unrestricted VAR in levels with one extra lag and
+# restricts the lags of `causing` there, so it also restricts the long-run
+# channel.  The note to Table 9 reports it (0.384) for comparison only.
+check("Granger SSR->LGDP p (Table 9, exact F)", M["gc"]["SSR->LGDP"][3], 0.491, 0.0005)
+check("Granger SSR->LGDP p (Wald chi2)", M["gc"]["SSR->LGDP"][2], 0.412, 0.0005)
+check("Granger SSR->LGDP p (lag-augmented levels test)", M["gc"]["SSR->LGDP"][1], 0.384, 0.0005)
+check("Granger LWALCL->LGDP p (exact F)", M["gc"]["LWALCL->LGDP"][3], 0.86, 0.005)
+check("Granger LM2->LGDP p (exact F)", M["gc"]["LM2->LGDP"][3], 0.77, 0.005)
+check("Granger SSR->UNRATE p (exact F)", M["gc"]["SSR->UNRATE"][3], 0.006, 0.0005)
+check("Granger LWALCL->UNRATE p (exact F)", M["gc"]["LWALCL->UNRATE"][3], 0.013, 0.0005)
+check("Granger LM2->UNRATE p (exact F)", M["gc"]["LM2->UNRATE"][3], 0.001, 0.0005)
 check("Granger SSR->LGDP: null not rejected at 10%",
-      float(M["gc"]["SSR->LGDP"][1] > 0.10), 1.0, 0)
+      float(M["gc"]["SSR->LGDP"][3] > 0.10), 1.0, 0)
 check("FEVD(8) UNRATE <- LM2", M["fevd_unrate"]["LM2"], 9.2, 0.06)
 check("FEVD(8) UNRATE <- LWALCL", M["fevd_unrate"]["LWALCL"], 9.6, 0.06)
 check("FEVD(8) UNRATE <- SSR", M["fevd_unrate"]["SSR"], 0.2, 0.06)
@@ -590,12 +599,12 @@ check("FEVD(8) LGDP <- FFR", R["fevd_lgdp"]["FFR"], 35.0, 0.06)
 check("QE -> U, h8 (robustness)", R["irf"]["LWALCL->UNRATE"]["h8"], -0.15, 0.006)
 check("M2 -> U, h8 (robustness)", R["irf"]["LM2->UNRATE"]["h8"], -0.11, 0.006)
 check("largest root (robustness)", R["roots"][0], 1.000, 0.002)
-# statsmodels-specific (see the note above); the independent Wald test gives
-# 0.0025 and the exact F test 0.0105.  All reject at the 5% level.
-check("Granger FFR->LGDP p (Table IX, statsmodels)", R["gc"]["FFR->LGDP"][1], 0.003, 0.005)
-check("Granger FFR->LGDP p (independent Wald)", R["gc"]["FFR->LGDP"][2], 0.0025, 0.002)
+# Same three tests for the nominal-rate model (see the note above).
+check("Granger FFR->LGDP p (Table 9, exact F)", R["gc"]["FFR->LGDP"][3], 0.011, 0.0005)
+check("Granger FFR->LGDP p (Wald chi2)", R["gc"]["FFR->LGDP"][2], 0.002, 0.0005)
+check("Granger FFR->LGDP p (lag-augmented levels test)", R["gc"]["FFR->LGDP"][1], 0.003, 0.0005)
 check("Granger FFR->LGDP: null rejected at 5%",
-      float(R["gc"]["FFR->LGDP"][1] < 0.05), 1.0, 0)
+      float(R["gc"]["FFR->LGDP"][3] < 0.05), 1.0, 0)
 
 # =============================================================================
 # 5. SECTION 3.2 / 4.3: THE DUMMY SPECIFICATION
@@ -649,8 +658,8 @@ for i, o in enumerate(ORDERS):
     m2_ = float(irf(r_, o, "LM2", "UNRATE", 8))
     OUT["orderings"].append({"order": o, "QE": round(qe, 4), "M2": round(m2_, 4)})
     print(f" {', '.join(o):48} QE {qe:+.4f}  M2 {m2_:+.4f}")
-    check(f"Table X row {i+1}, QE", qe, TABX[i][0], 0.002)
-    check(f"Table X row {i+1}, M2", m2_, TABX[i][1], 0.002)
+    check(f"Table 10 row {i+1}, QE", qe, TABX[i][0], 0.002)
+    check(f"Table 10 row {i+1}, M2", m2_, TABX[i][1], 0.002)
 
 # =============================================================================
 # 7. SECTION 4.7: THE LAG ORDER
@@ -794,8 +803,8 @@ for wild in [False, True]:
             q = np.percentile(d_, [2.5, 5, 95, 97.5])
             pt = orth_main[h, NAMES.index(r_), NAMES.index(s_)]
             OUT[f"boot_{key}"][f"{s_}->{r_}@{h}"] = dict(
-                point=round(float(pt), 4), ci90=[round(q[1], 4), round(q[2], 4)],
-                ci95=[round(q[0], 4), round(q[3], 4)], reps=int(len(d_)))
+                point=round(float(pt), 6), ci90=[round(q[1], 6), round(q[2], 6)],
+                ci95=[round(q[0], 6), round(q[3], 6)], reps=int(len(d_)))
             print(f" {lab} {s_:6}->{r_:6} h{h}: pt={pt:+.4f} "
                   f"90%[{q[1]:+.4f},{q[2]:+.4f}] 95%[{q[0]:+.4f},{q[3]:+.4f}]")
     # last horizon at which the 90% band excludes zero -- now for BOTH bootstraps
@@ -821,26 +830,68 @@ print("\n balance-sheet residual sd: pre-2008Q4 %.4f, post %.4f, ratio %.2f" %
 check("balance-sheet residual sd ratio", sd_post / sd_pre, 2.09, 0.15)
 
 b = OUT["boot_iid"]
-check("Table VII: QE->U h4 point", b["LWALCL->UNRATE@4"]["point"], -0.091, 0.002)
-check("Table VII: QE->U h8 point", b["LWALCL->UNRATE@8"]["point"], -0.136, 0.002)
-check("Table VII: M2->U h8 point", b["LM2->UNRATE@8"]["point"], -0.125, 0.002)
-check("Table VII: QE->U h8 90% upper < 0", b["LWALCL->UNRATE@8"]["ci90"][1], -0.010, 0.010)
-check("Table VII: QE->U h8 95% upper > 0", b["LWALCL->UNRATE@8"]["ci95"][1], 0.007, 0.010)
-check("Section 4.3: M2 band excludes zero through h=20",
+check("Table 7: QE->U h4 point", b["LWALCL->UNRATE@4"]["point"], -0.091, 0.002)
+check("Table 7: QE->U h8 point", b["LWALCL->UNRATE@8"]["point"], -0.136, 0.002)
+check("Table 7: M2->U h8 point", b["LM2->UNRATE@8"]["point"], -0.125, 0.002)
+check("Table 7: QE->U h8 90% upper < 0", b["LWALCL->UNRATE@8"]["ci90"][1], -0.010, 0.010)
+check("Table 7: QE->U h8 95% upper > 0", b["LWALCL->UNRATE@8"]["ci95"][1], 0.007, 0.010)
+check("Section 5.3: M2 band excludes zero through h=20",
       b["LM2_excl_zero_through"], 20, 0)
 # Section 4.3 quotes the 95% band for the shadow-rate -> output response;
 # tolerance is loose because these are bootstrap tail quantiles
-check("Table VII: SSR->GDP h8 point", b["SSR->LGDP@8"]["point"], 0.0047, 0.0005)
-check("Section 4.3: SSR->GDP h8 95% lower > 0", b["SSR->LGDP@8"]["ci95"][0], 0.0010, 0.0010)
-check("Section 4.3: SSR->GDP h8 95% upper", b["SSR->LGDP@8"]["ci95"][1], 0.0070, 0.0010)
-check("Table VII: SSR->U h8 point", b["SSR->UNRATE@8"]["point"], 0.008, 0.002)
-check("Table VII: QE->GDP h8 point", b["LWALCL->LGDP@8"]["point"], -0.0001, 0.0005)
-check("Table VII: M2->GDP h8 point", b["LM2->LGDP@8"]["point"], 0.0005, 0.0005)
-check("Section 4.3: QE band excludes zero through h>=14",
+check("Table 7: SSR->GDP h8 point", b["SSR->LGDP@8"]["point"], 0.0047, 0.0005)
+check("Section 5.3: SSR->GDP h8 95% lower > 0", b["SSR->LGDP@8"]["ci95"][0], 0.0010, 0.0010)
+check("Section 5.3: SSR->GDP h8 95% upper", b["SSR->LGDP@8"]["ci95"][1], 0.0070, 0.0010)
+check("Table 7: SSR->U h8 point", b["SSR->UNRATE@8"]["point"], 0.008, 0.002)
+check("Table 7: QE->GDP h8 point", b["LWALCL->LGDP@8"]["point"], -0.0001, 0.0005)
+check("Table 7: M2->GDP h8 point", b["LM2->LGDP@8"]["point"], 0.0005, 0.0005)
+check("Section 5.3: QE band excludes zero through h>=14",
       1.0 if b["LWALCL_excl_zero_through"] >= 14 else 0.0, 1.0, 0)
 w = OUT["boot_wild"]
 check("wild: QE->U h8 90% band", w["LWALCL->UNRATE@8"]["ci90"][1], 0.010, 0.010)
 check("wild: M2->U h8 90% upper < 0", w["LM2->UNRATE@8"]["ci90"][1], -0.013, 0.010)
+
+
+# Exact checks: every cell of Table 7 and every bootstrap bound quoted in
+# Section 5.3, compared with the printed value at its printed precision
+# (half a unit of the last printed digit).
+def check_printed(label, got, printed):
+    dec = len(printed.split(".")[1]) if "." in printed else 0
+    return check(label, got, float(printed), 0.5 * 10 ** -dec + 1e-12)
+
+
+TAB7 = [("LWALCL->UNRATE@4", "-0.091", ("-0.146", "-0.009"), ("-0.161", "0.005")),
+        ("LWALCL->UNRATE@8", "-0.136", ("-0.223", "-0.008"), ("-0.239", "0.011")),
+        ("LM2->UNRATE@4", "-0.092", ("-0.139", "-0.013"), ("-0.149", "0.001")),
+        ("LM2->UNRATE@8", "-0.125", ("-0.201", "-0.006"), ("-0.220", "0.010")),
+        ("LWALCL->LGDP@8", "-0.000", ("-0.002", "0.002"), ("-0.003", "0.003")),
+        ("LM2->LGDP@8", "0.001", ("-0.001", "0.002"), ("-0.002", "0.003")),
+        ("SSR->LGDP@8", "0.005", ("0.001", "0.006"), ("0.001", "0.007")),
+        ("SSR->UNRATE@8", "0.008", ("-0.115", "0.136"), ("-0.137", "0.163"))]
+for key_, pt_, c90_, c95_ in TAB7:
+    check_printed(f"Table 7 exact: {key_} point", b[key_]["point"], pt_)
+    for j in (0, 1):
+        check_printed(f"Table 7 exact: {key_} 90% bound {j}", b[key_]["ci90"][j], c90_[j])
+        check_printed(f"Table 7 exact: {key_} 95% bound {j}", b[key_]["ci95"][j], c95_[j])
+# Section 5.3 text
+check_printed("Sec 5.3: iid QE->U h8 90% lower (2 dp)", b["LWALCL->UNRATE@8"]["ci90"][0], "-0.22")
+check_printed("Sec 5.3: iid M2->U h8 90% lower (2 dp)", b["LM2->UNRATE@8"]["ci90"][0], "-0.20")
+check_printed("Sec 5.3: iid QE->U h8 95% (2 dp)", b["LWALCL->UNRATE@8"]["ci95"][0], "-0.24")
+check_printed("Sec 5.3: iid M2->U h8 95% (2 dp)", b["LM2->UNRATE@8"]["ci95"][0], "-0.22")
+check_printed("Sec 5.3: SSR->GDP h8 95% lower (pct)", b["SSR->LGDP@8"]["ci95"][0] * 100, "0.06")
+check_printed("Sec 5.3: SSR->GDP h8 95% upper (pct)", b["SSR->LGDP@8"]["ci95"][1] * 100, "0.69")
+check_printed("Sec 5.3: wild QE->U h8 90% lower", w["LWALCL->UNRATE@8"]["ci90"][0], "-0.224")
+check_printed("Sec 5.3: wild QE->U h8 90% upper", w["LWALCL->UNRATE@8"]["ci90"][1], "0.006")
+check_printed("Sec 5.3: wild M2->U h8 90% lower", w["LM2->UNRATE@8"]["ci90"][0], "-0.201")
+check_printed("Sec 5.3: wild M2->U h8 90% upper", w["LM2->UNRATE@8"]["ci90"][1], "-0.013")
+check("Sec 5.3: QE band excludes zero from h=1 through h=15",
+      b["LWALCL_excl_zero_through"], 15, 0)
+# Section 5.3: size of the one-standard-deviation orthogonalised shocks
+check_printed("Sec 5.3: balance-sheet shock (%)", orth_main[0, NAMES.index("LWALCL"), NAMES.index("LWALCL")] * 100, "1.87")
+check_printed("Sec 5.3: M2 shock (%)", orth_main[0, NAMES.index("LM2"), NAMES.index("LM2")] * 100, "0.48")
+check_printed("Sec 5.3: shadow-rate shock (bp)", orth_main[0, NAMES.index("SSR"), NAMES.index("SSR")] * 100, "33")
+check_printed("Sec 5.3: balance-sheet shock at the sample mean (bn $)",
+              orth_main[0, NAMES.index("LWALCL"), NAMES.index("LWALCL")] * df["WALCL"].mean() / 1e3, "73")
 
 # =============================================================================
 # 9. FIGURES 1-4  (absent from v2)

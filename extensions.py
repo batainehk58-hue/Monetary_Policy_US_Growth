@@ -1,4 +1,4 @@
-﻿"""Methodological extensions to the main VECM (run after estimation_code.py).
+"""Methodological extensions to the main VECM (run after estimation_code.py).
 
     python extensions.py <folder holding data_final.csv>
 
@@ -21,7 +21,8 @@ import sys, os, json, warnings
 import numpy as np
 import pandas as pd
 from scipy import stats
-import statsmodels.api as sm
+from statsmodels.regression.linear_model import OLS
+from statsmodels.tools.tools import add_constant
 from statsmodels.tsa.vector_ar.vecm import VECM, coint_johansen
 import matplotlib
 matplotlib.use("Agg")
@@ -166,8 +167,8 @@ print(f"sign restrictions: {len(ident_set)} accepted at the point estimate, "
 
 def summ(arr):
     q = np.percentile(arr, [5, 16, 50, 84, 95])
-    return dict(median=round(float(q[2]), 4), ci68=[round(float(q[1]), 4), round(float(q[3]), 4)],
-                ci90=[round(float(q[0]), 4), round(float(q[4]), 4)],
+    return dict(median=round(float(q[2]), 6), ci68=[round(float(q[1]), 6), round(float(q[3]), 6)],
+                ci90=[round(float(q[0]), 6), round(float(q[4]), 6)],
                 share_negative=round(float(np.mean(arr < 0)), 3))
 
 
@@ -226,13 +227,13 @@ for var, scale in [("UNRATE", 1.0), ("LGDP", 100.0)]:
             win = [float(idx[ti] <= c <= idx[ti + h]) for c in crisis]
             recs.append([y, shock[t]] + list(ctrl) + win)
         M = np.array(recs)
-        X = sm.add_constant(M[:, 1:])
+        X = add_constant(M[:, 1:])
         keep = X.std(0) > 0
         keep[0] = True
-        m = sm.OLS(M[:, 0], X[:, keep]).fit(cov_type="HAC", cov_kwds={"maxlags": h + 1})
+        m = OLS(M[:, 0], X[:, keep]).fit(cov_type="HAC", cov_kwds={"maxlags": h + 1})
         b, se = float(m.params[1]), float(m.bse[1])
-        rows.append(dict(h=h, beta=round(b, 4), se=round(se, 4),
-                         ci90=[round(b - 1.645 * se, 4), round(b + 1.645 * se, 4)], n=int(len(M))))
+        rows.append(dict(h=h, beta=round(b, 6), se=round(se, 6),
+                         ci90=[round(b - 1.645 * se, 6), round(b + 1.645 * se, 6)], n=int(len(M))))
     LP[var] = rows
     print(f"LP {var}:", [(r['h'], r['beta'], r['ci90']) for r in rows if r['h'] in (4, 8, 12)])
 OUT["local_projections"] = dict(
@@ -251,10 +252,10 @@ o_s = res_s.irf(H).orth_irfs
 bq = np.array([np.einsum("hij,jk->hik", Pz[:9], np.linalg.cholesky(Sz))[:, iU, iW] for Pz, Sz in draws_s])
 SUB = dict(n=int(len(sub)),
            trace=[[round(float(jo_s.lr1[i]), 2), round(float(jo_s.cvt[i, 1]), 2)] for i in range(Kd)],
-           qe_u4=round(float(o_s[4, iU, iW]), 4), qe_u8=round(float(o_s[8, iU, iW]), 4),
-           qe_u8_ci90=[round(float(np.percentile(bq[:, 8], 5)), 4), round(float(np.percentile(bq[:, 8], 95)), 4)],
-           qe_u4_ci90=[round(float(np.percentile(bq[:, 4], 5)), 4), round(float(np.percentile(bq[:, 4], 95)), 4)],
-           ssr_y8=round(float(o_s[8, iY, iS]), 4))
+           qe_u4=round(float(o_s[4, iU, iW]), 6), qe_u8=round(float(o_s[8, iU, iW]), 6),
+           qe_u8_ci90=[round(float(np.percentile(bq[:, 8], 5)), 6), round(float(np.percentile(bq[:, 8], 95)), 6)],
+           qe_u4_ci90=[round(float(np.percentile(bq[:, 4], 5)), 6), round(float(np.percentile(bq[:, 4], 95)), 6)],
+           ssr_y8=round(float(o_s[8, iY, iS]), 6))
 print("subsample 2003-2019:", SUB)
 OUT["subsample_2003_2019"] = SUB
 

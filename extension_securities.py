@@ -71,10 +71,10 @@ r = dict(corr_levels=round(float(df.LWALCL.corr(df.LWSHO)), 3),
          trace_r0=[round(float(jo.lr1[0]), 2), round(float(jo.cvt[0, 1]), 2)],
          trace_r1=[round(float(jo.lr1[1]), 2), round(float(jo.cvt[1, 1]), 2)],
          shock_sd_pct=round(float(np.sqrt(np.linalg.cholesky(res.sigma_u)[iQ, iQ] ** 2) * 100), 2),
-         qe_u4=round(float(o[4, iU, iQ]), 4), qe_u8=round(float(o[8, iU, iQ]), 4),
-         qe_u_peak=round(float(o[:, iU, iQ].min()), 4),
-         qe_u4_ci90=[round(float(np.percentile(bq[:, 4], 5)), 4), round(float(np.percentile(bq[:, 4], 95)), 4)],
-         qe_u8_ci90=[round(float(np.percentile(bq[:, 8], 5)), 4), round(float(np.percentile(bq[:, 8], 95)), 4)],
+         qe_u4=round(float(o[4, iU, iQ]), 6), qe_u8=round(float(o[8, iU, iQ]), 6),
+         qe_u_peak=round(float(o[:, iU, iQ].min()), 6),
+         qe_u4_ci90=[round(float(np.percentile(bq[:, 4], 5)), 6), round(float(np.percentile(bq[:, 4], 95)), 6)],
+         qe_u8_ci90=[round(float(np.percentile(bq[:, 8], 5)), 6), round(float(np.percentile(bq[:, 8], 95)), 6)],
          qe_y8_pct=round(float(o[8, iY, iQ] * 100), 3), reps=int(len(bq)))
 print("securities held outright:", r)
 fp = os.path.join(OUTD, "extensions_results.json")
